@@ -35,12 +35,10 @@ const iconAiEditing = getSrc(iconAiEditingImport);
 // YouTube Sample Videos for each service
 // You can enter either the YouTube Video ID (e.g. "-Fs7f9ByYwo") or the full URL (e.g. "https://www.youtube.com/watch?v=-Fs7f9ByYwo" or "https://youtu.be/-Fs7f9ByYwo")
 export const SERVICE_SAMPLE_VIDEOS = {
-  commercials: "-Fs7f9ByYwo",
-  avatars: "-Fs7f9ByYwo",
-  shorts: "-Fs7f9ByYwo",
-  generative: "-Fs7f9ByYwo",
-  voiceover: "-Fs7f9ByYwo",
-  editing: "-Fs7f9ByYwo",
+  commercials: "Px6jslCyRCk",
+  avatars: "oDzFaZ74FBo",
+  shorts: "CkitAS2lXUs",
+  generative: "op31WLUtzS8",
 };
 
 // Helper to extract YouTube video ID from any format (full URL, youtu.be, or direct ID)
@@ -48,7 +46,7 @@ function extractYouTubeId(urlOrId) {
   if (!urlOrId) return "-Fs7f9ByYwo";
   const trimmed = String(urlOrId).trim();
   const match = trimmed.match(
-    /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/
+    /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/,
   );
   return match ? match[1] : trimmed;
 }
@@ -62,7 +60,10 @@ function AiVideoServiceList(props) {
     });
   }, []);
 
-  const openVideoModal = (serviceTitle, videoSource = SERVICE_SAMPLE_VIDEOS.commercials) => {
+  const openVideoModal = (
+    serviceTitle,
+    videoSource = SERVICE_SAMPLE_VIDEOS.commercials,
+  ) => {
     setVideoModal({
       title: serviceTitle,
       videoId: extractYouTubeId(videoSource),
@@ -120,7 +121,7 @@ function AiVideoServiceList(props) {
                     onClick={() =>
                       openVideoModal(
                         "AI Commercials & Ads",
-                        SERVICE_SAMPLE_VIDEOS.commercials
+                        SERVICE_SAMPLE_VIDEOS.commercials,
                       )
                     }
                     title="Click to view sample video"
@@ -152,11 +153,10 @@ function AiVideoServiceList(props) {
                           src={iconAiVideoAds}
                           alt="AI Video Commercials & Ads"
                         />
-                        <h5>AI Commercials & Ads</h5>
+                        <h6 className="font-bold">AI Commercials & Ads</h6>
                         <ul>
                           <li>- Cinematic brand storytelling</li>
                           <li>- High-converting product ads</li>
-                          <li>- Photorealistic B-roll generation</li>
                           <li>- Multi-platform format optimization</li>
                           <li>- Scene direction & prompt styling</li>
                           <li>- Sound effects & music integration</li>
@@ -169,7 +169,7 @@ function AiVideoServiceList(props) {
                           onClick={() =>
                             openVideoModal(
                               "AI Commercials & Ads",
-                              SERVICE_SAMPLE_VIDEOS.commercials
+                              SERVICE_SAMPLE_VIDEOS.commercials,
                             )
                           }
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1e293b] text-white shadow-sm cursor-pointer"
@@ -204,7 +204,7 @@ function AiVideoServiceList(props) {
                     onClick={() =>
                       openVideoModal(
                         "AI Avatars & Presenters",
-                        SERVICE_SAMPLE_VIDEOS.avatars
+                        SERVICE_SAMPLE_VIDEOS.avatars,
                       )
                     }
                     title="Click to view sample video"
@@ -233,10 +233,9 @@ function AiVideoServiceList(props) {
                     <div className="services-caption flex flex-col justify-between h-full">
                       <div>
                         <img src={iconAiAvatar} alt="AI Digital Avatars" />
-                        <h5>AI Avatars & Presenters</h5>
+                        <h6 className="font-bold">AI Avatars & Presenters</h6>
                         <ul>
                           <li>- Photorealistic human avatars</li>
-                          <li>- Multi-language natural lip-sync</li>
                           <li>- Corporate explainers & training</li>
                           <li>- Virtual brand spokesperson</li>
                           <li>- Script-to-speech video synthesis</li>
@@ -250,7 +249,7 @@ function AiVideoServiceList(props) {
                           onClick={() =>
                             openVideoModal(
                               "AI Avatars & Presenters",
-                              SERVICE_SAMPLE_VIDEOS.avatars
+                              SERVICE_SAMPLE_VIDEOS.avatars,
                             )
                           }
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1e293b] text-white shadow-sm cursor-pointer"
@@ -285,7 +284,7 @@ function AiVideoServiceList(props) {
                     onClick={() =>
                       openVideoModal(
                         "Viral Shorts & Reels",
-                        SERVICE_SAMPLE_VIDEOS.shorts
+                        SERVICE_SAMPLE_VIDEOS.shorts,
                       )
                     }
                     title="Click to view sample video"
@@ -314,7 +313,7 @@ function AiVideoServiceList(props) {
                     <div className="services-caption flex flex-col justify-between h-full">
                       <div>
                         <img src={iconAiShorts} alt="Viral Shorts & Reels" />
-                        <h5>Viral Shorts & Reels</h5>
+                        <h6 className="font-bold">Viral Shorts & Reels</h6>
                         <ul>
                           <li>- TikTok, Reels & Shorts creation</li>
                           <li>- High-retention hooks & pacing</li>
@@ -331,7 +330,7 @@ function AiVideoServiceList(props) {
                           onClick={() =>
                             openVideoModal(
                               "Viral Shorts & Reels",
-                              SERVICE_SAMPLE_VIDEOS.shorts
+                              SERVICE_SAMPLE_VIDEOS.shorts,
                             )
                           }
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1e293b] text-white shadow-sm cursor-pointer"
@@ -366,7 +365,7 @@ function AiVideoServiceList(props) {
                     onClick={() =>
                       openVideoModal(
                         "Text-to-Video & CGI",
-                        SERVICE_SAMPLE_VIDEOS.generative
+                        SERVICE_SAMPLE_VIDEOS.generative,
                       )
                     }
                     title="Click to view sample video"
@@ -395,7 +394,7 @@ function AiVideoServiceList(props) {
                     <div className="services-caption flex flex-col justify-between h-full">
                       <div>
                         <img src={iconAiGenerative} alt="Text to Video" />
-                        <h5>Text-to-Video & CGI</h5>
+                        <h6 className="font-bold">Text-to-Video & CGI</h6>
                         <ul>
                           <li>- Concept visual world-building</li>
                           <li>- Cinematic camera motion control</li>
@@ -411,167 +410,7 @@ function AiVideoServiceList(props) {
                           onClick={() =>
                             openVideoModal(
                               "Text-to-Video & CGI",
-                              SERVICE_SAMPLE_VIDEOS.generative
-                            )
-                          }
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1e293b] text-white shadow-sm cursor-pointer"
-                        >
-                          <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-white">
-                            <svg
-                              className="w-2.5 h-2.5 fill-current ml-0.5"
-                              viewBox="0 0 24 24"
-                            >
-                              <path d="M8 5v14l11-7z" />
-                            </svg>
-                          </span>
-                          <span>View Sample</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 5: AI Voiceover & Multilingual Dubbing */}
-            <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-7 lg:col-span-6">
-              <div
-                className="md:grid md:grid-cols-12 service-wrapper icon service--style-1"
-                data-aos="fade-right"
-                data-aos-delay="400"
-              >
-                <div className="lg:col-span-6">
-                  <div
-                    className="img-wrap relative group cursor-pointer overflow-hidden"
-                    onClick={() =>
-                      openVideoModal(
-                        "Voiceover & Audio Dubbing",
-                        SERVICE_SAMPLE_VIDEOS.voiceover
-                      )
-                    }
-                    title="Click to view sample video"
-                  >
-                    <img
-                      width="300"
-                      height="420"
-                      src={aiVoice}
-                      alt="AI Voiceover & Audio Dubbing"
-                      className="transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full bg-white text-[#8066ac] flex items-center justify-center shadow-xl transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                        <svg
-                          className="w-5 h-5 fill-current ml-0.5"
-                          viewBox="0 0 24 24"
-                        >
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="lg:col-span-6">
-                  <div className="services-wrap">
-                    <div className="services-caption flex flex-col justify-between h-full">
-                      <div>
-                        <img src={iconAiVoice} alt="AI Voice & Dubbing" />
-                        <h5>Voiceover & Audio Dubbing</h5>
-                        <ul>
-                          <li>- Hyperrealistic AI voice cloning</li>
-                          <li>- Multi-language voice translation</li>
-                          <li>- Emotion & cadence modulation</li>
-                          <li>- Studio audio noise reduction</li>
-                          <li>- Background score arrangement</li>
-                          <li>- Dialogue & sound synchronization</li>
-                        </ul>
-                      </div>
-
-                      <div className="pt-4">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openVideoModal(
-                              "Voiceover & Audio Dubbing",
-                              SERVICE_SAMPLE_VIDEOS.voiceover
-                            )
-                          }
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1e293b] text-white shadow-sm cursor-pointer"
-                        >
-                          <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-white">
-                            <svg
-                              className="w-2.5 h-2.5 fill-current ml-0.5"
-                              viewBox="0 0 24 24"
-                            >
-                              <path d="M8 5v14l11-7z" />
-                            </svg>
-                          </span>
-                          <span>View Sample</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 6: AI Video Enhancement & Editing */}
-            <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-7 lg:col-span-6">
-              <div
-                className="md:grid md:grid-cols-12 service-wrapper icon service--style-1"
-                data-aos="fade-right"
-                data-aos-delay="200"
-              >
-                <div className="lg:col-span-6">
-                  <div
-                    className="img-wrap relative group cursor-pointer overflow-hidden"
-                    onClick={() =>
-                      openVideoModal(
-                        "Enhancement & Post-Production",
-                        SERVICE_SAMPLE_VIDEOS.editing
-                      )
-                    }
-                    title="Click to view sample video"
-                  >
-                    <img
-                      width="300"
-                      height="420"
-                      src={aiEditing}
-                      alt="AI Video Enhancement & Editing"
-                      className="transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full bg-white text-[#8066ac] flex items-center justify-center shadow-xl transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                        <svg
-                          className="w-5 h-5 fill-current ml-0.5"
-                          viewBox="0 0 24 24"
-                        >
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="lg:col-span-6">
-                  <div className="services-wrap">
-                    <div className="services-caption flex flex-col justify-between h-full">
-                      <div>
-                        <img src={iconAiEditing} alt="AI Video Editing" />
-                        <h5>Enhancement & Post-Production</h5>
-                        <ul>
-                          <li>- AI 4K & 60FPS video upscaling</li>
-                          <li>- Color grading & aesthetic tuning</li>
-                          <li>- Premiere & After Effects finishing</li>
-                          <li>- Web & broadcast standard delivery</li>
-                        </ul>
-                      </div>
-
-                      <div className="pt-4">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openVideoModal(
-                              "Enhancement & Post-Production",
-                              SERVICE_SAMPLE_VIDEOS.editing
+                              SERVICE_SAMPLE_VIDEOS.generative,
                             )
                           }
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1e293b] text-white shadow-sm cursor-pointer"

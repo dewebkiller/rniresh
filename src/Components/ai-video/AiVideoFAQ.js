@@ -27,7 +27,7 @@ function AiVideoFAQ(props) {
 
   return (
     <>
-      <div className="section-faq">
+      <div className="section-faq section-faq--ai">
         <div className="container mx-auto pt-20">
           <div className="px-5">
             <div className="md:grid md:grid-cols-12 md:gap-6">
